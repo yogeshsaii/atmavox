@@ -17,6 +17,7 @@
   --mono: "DM Mono", monospace;
   color-scheme: dark;
 }
+.layao-callout{padding-top:5rem;padding-bottom:5rem;border-top:1px solid var(--line);background:radial-gradient(ellipse at 80% 50%,#c56a2d19,transparent 65%)}.layao-home-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:4rem;align-items:center;margin-top:3rem}.layao-home-grid p{color:var(--muted);max-width:28rem;line-height:1.8;margin:1.8rem 0}.layao-home-grid small{display:block;color:var(--muted);font-size:.6rem;margin-top:1rem}.layao-home-art{display:grid;place-items:center;gap:2rem;padding:3rem}.layao-home-record{width:min(100%,320px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#151411 0 2px,#302e29 3px,#111 4px);display:grid;place-items:center;box-shadow:0 20px 70px #0009}.layao-home-record img{border-radius:50%;width:35%;height:auto}.layao-home-art>span{font:italic 1.4rem var(--serif);color:var(--amber)}@media(max-width:850px){.layao-home-grid{grid-template-columns:1fr;gap:2rem}.layao-home-art{padding:1rem}.layao-home-record{max-width:260px}}
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
