@@ -4,3 +4,16 @@ function setAmbientMood(mood){const preview=document.querySelector('.mood-previe
 document.querySelectorAll('.mood-picker button').forEach(button=>button.addEventListener('click',()=>setAmbientMood(button.dataset.mood)));setAmbientMood('Stillness');
 document.querySelectorAll('[data-mood]').forEach(button=>{if(button.tagName!=='BUTTON')return;button.addEventListener('click',()=>{document.querySelectorAll('.mood-picker button').forEach(item=>{item.classList.toggle('chosen',item===button);item.setAttribute('aria-pressed',String(item===button));});document.querySelector('.mood-preview').dataset.mood=button.dataset.mood;document.querySelector('[data-mood-heading]').textContent=button.dataset.mood;});});
 const moodSelect=document.querySelector('#ambient-mood');if(moodSelect){moodSelect.addEventListener('change',()=>setAmbientMood(moodSelect.value));document.querySelectorAll('.mood-picker button').forEach(button=>button.addEventListener('click',()=>{moodSelect.value=button.dataset.mood;}));}
+
+// Local-only illustration: no music request, storage or telemetry.
+const clipDemo=document.querySelector('[data-clip-demo]');
+if(clipDemo){
+ const range=clipDemo.querySelector('#clip-start'), timeline=clipDemo.querySelector('.clip-timeline'), status=clipDemo.querySelector('[data-clip-status]');
+ let length=30;
+ const stamp=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+ function drawClip(){const start=Number(range.value);timeline.style.setProperty('--clip-start',(start/222*100)+'%');timeline.style.setProperty('--clip-length',(length/222*100)+'%');clipDemo.querySelector('#clip-start-value').textContent=stamp(start);range.setAttribute('aria-valuetext','Starts at '+Math.floor(start/60)+' minutes '+start%60+' seconds');clipDemo.querySelector('[data-clip-range]').textContent=stamp(start)+' – '+stamp(start+length)+' · '+(length===222?'Full song':length+' seconds');status.textContent='Try a moment above. Make it yours.';status.classList.remove('is-saved');}
+ clipDemo.querySelectorAll('[data-clip-preset]').forEach(button=>button.addEventListener('click',()=>{const preset=button.dataset.clipPreset;length=preset==='full'?222:30;range.disabled=preset==='full';range.max=String(222-length);range.value=preset==='bridge'?'132':preset==='full'?'0':'48';clipDemo.querySelectorAll('[data-clip-preset]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));drawClip();}));
+ range.addEventListener('input',()=>{clipDemo.querySelectorAll('[data-clip-preset]').forEach(item=>item.setAttribute('aria-pressed','false'));drawClip();});
+ clipDemo.querySelector('[data-save-clip]').addEventListener('click',()=>{const start=Number(range.value);status.textContent='✓ Moment saved in this demo · '+stamp(start)+' – '+stamp(start+length)+'. In Layao, find yours in Clips.';status.classList.add('is-saved');});
+ drawClip();
+}
