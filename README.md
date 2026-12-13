@@ -6,4 +6,6 @@ A self-contained launch page for AtmaVox and its product's.
 
 Open `index.html` directly in a browser, or serve the folder with any static-file server.
 
-##To check live website - visit atmavox.com
+## To check live website 
+
+visit atmavox.com
